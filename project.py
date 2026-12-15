@@ -178,24 +178,21 @@ def bmi_category(weight, height):
 
 
 def blood_pressure(systolic, diastolic):
-
-    if systolic < 120 and diastolic < 80:
-        return "Normal"
-
-    elif 120 <= systolic <= 129 and diastolic < 80:
-        return "Elevated"
-
-    elif 130 <= systolic <= 139 or 80 <= diastolic <= 89:
-        return "Stage 1"
-
-    elif systolic > 180 or diastolic > 120:
+    
+    if systolic > 180 or diastolic > 120:
         return "Crisis"
-
+        
     elif systolic >= 140 or diastolic >= 90:
         return "Stage 2"
-
+        
+    elif systolic >= 130 or diastolic >= 80:
+        return "Stage 1"
+        
+    elif systolic >= 120:
+        return "Elevated"
+        
     else:
-        return "Invalid"
+        return "Normal"
 
 
 def smoking_(smoking_status):
