@@ -60,6 +60,11 @@ def test_bp_points_stage_2():
 def test_bp_points_crisis():
     assert bp_points_calc("Crisis") == 4
 
+def test_bp_precedence():
+    assert blood_pressure(190, 85) == "Crisis"
+    assert blood_pressure(150, 85) == "Stage 2"
+    assert blood_pressure(125, 85) == "Stage 1"
+    assert blood_pressure(125, 75) == "Elevated"
 
 def test_age(monkeypatch):
     inputs = iter(["101", "50"])
@@ -85,3 +90,5 @@ def test_blood_pressure_invalid(monkeypatch):
     systolic, diastolic = get_blood_pressure()
     assert systolic == 120
     assert diastolic == 80
+
+
